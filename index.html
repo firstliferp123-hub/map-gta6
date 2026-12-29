@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Images de la carte</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;background:#0c1220;color:#e8eefc;font:16px/1.5 "Segoe UI",system-ui,sans-serif}div{display:grid;grid-template-columns:repeat(4,150px)}img{width:150px;height:150px;display:block}p{margin:0}</style></head>
+<body><div id="c"></div><p id="t">Chargement…</p>
+<script>
+const noms = ['jour/4/-3_0', 'jour/5/-4_0', 'jour/6/-8_0', 'jour/6/-7_0', 'soir/4/-3_0', 'tard/4/-3_0', 'nuit/4/-3_0', 'jour/6/-6_0']
+Promise.all(noms.map(n => new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = 'tuiles/' + n + '.webp'; document.getElementById('c').append(i) })))
+  .then(r => { const n = r.filter(Boolean).length; document.getElementById('t').textContent = n === noms.length ? 'Tout est en ligne : copiez l’adresse de cette page.' : `${noms.length - n} image(s) sur ${noms.length} manquent.` })
+</script></body></html>
